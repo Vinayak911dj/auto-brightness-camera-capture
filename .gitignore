@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+
+Master_cam_images/
+Slave_cam1_images/
+Slave_cam2_images/
+*.avi
