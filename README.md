@@ -1,21 +1,38 @@
 # Auto Brightness Camera Capture
 
-This project contains Python scripts for capturing images from Daheng/Galaxy cameras using `gxipy`.
+This project contains a Python capture workflow for Daheng/Galaxy cameras using `gxipy`.
 
 The current active script is:
 
 ```text
-3cam_autoBrightness.py
+main.py
 ```
 
-Despite the filename, it is currently configured for **2-camera testing**:
+It is currently configured for **2-camera testing**:
 
 - Master camera
 - Slave1 camera
 
+## Project Structure
+
+The active entrypoint remains:
+
+```text
+main.py
+```
+
+The implementation is split into modules:
+
+```text
+config.py          Settings, master camera, and slave camera definitions
+autobrightness.py  Master auto-brightness logic
+blur_check.py      Focus/blur scoring
+main.py            Camera initialization, capture flow, and image saving
+```
+
 ## What The Script Does
 
-`3cam_autoBrightness.py` performs these steps:
+`main.py` performs these steps:
 
 1. Detects connected cameras.
 2. Verifies that the configured master and slave1 serial numbers are available.
@@ -27,13 +44,13 @@ Despite the filename, it is currently configured for **2-camera testing**:
 8. Checks focus/sharpness for each active camera.
 9. Captures a burst of frames from both cameras.
 10. Saves images as JPG files.
-11. Creates AVI videos.
-12. Prints delivered/lost frame counts.
+11. Skips video creation by default.
+12. Prints paired captured frame counts.
 13. Safely stops and closes cameras even if an error occurs.
 
 ## Current Camera Configuration
 
-The active camera configuration is controlled by `CAMERA_CONFIGS` in `3cam_autoBrightness.py`.
+The active camera configuration is controlled by `DEFAULT_CONFIG` in `config.py`.
 
 Current serial numbers:
 
@@ -86,12 +103,7 @@ Master_cam_images/MasterCam_img0001.jpg
 Slave_cam1_images/Slave1Cam_img0001.jpg
 ```
 
-The script also creates:
-
-```text
-Master_Cam.avi
-Slave1_Cam.avi
-```
+AVI video creation is currently disabled.
 
 ## Focus Check
 
@@ -128,7 +140,7 @@ gxipy
 Run:
 
 ```powershell
-python .\3cam_autoBrightness.py
+python .\main.py
 ```
 
 ## Notes
