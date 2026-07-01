@@ -55,8 +55,8 @@ The active camera configuration is controlled by `DEFAULT_CONFIG` in `config.py`
 Current serial numbers:
 
 ```python
-MASTER_SN = "FDN25100117"
-SLAVE1_SN = "FDN23120489"
+MASTER_SN = "FDNxxxxxxxx"
+SLAVE1_SN = "FDNxxxxxxxx"
 ```
 
 Only `MASTER_SN` and `SLAVE1_SN` are required.
